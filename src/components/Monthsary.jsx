@@ -8,10 +8,10 @@ import { formatClock, getLoveTime, monthsaryTimeline, ordinal } from '../dates'
 
 const notes = [
   'Bee Bee, even a little round mirror in a parking lot looks romantic when I see us in it.',
-  'I’m so glad we caught this on video. Now I can go back to this moment whenever I miss you.',
+  'Our fast rave together. Now I can go back to this moment whenever I miss you.',
   'Look at us under those red lights. My favorite place in the whole room was right beside you.',
   'I love how close our faces are here. Somehow I still want to scoot a little closer.',
-  'One more replay, please. Six months with you have gone by way too fast.',
+  'Let head bang together for the rest of our lives.',
   'Happy sixth monthsary, Bee Bee. Half a year in, and I still get butterflies. I love you. ♡',
 ]
 
