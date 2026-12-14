@@ -8,7 +8,7 @@ export function TitleScreen({ couple, onPlay }) {
       <div className="panel">
         <p className="kicker">for {couple.herName}, with all my buzz</p>
         <h1 className="title">Bee Mine</h1>
-        <p className="subtitle">A tiny game made out of us.</p>
+        <p className="subtitle">Six months of us ♡ June 15 – December 15, 2026</p>
         <div className="title-hearts">
           <div className="heart-photo">
             <img src={couple.youPhoto} alt={couple.youName} />
@@ -27,9 +27,9 @@ export function TitleScreen({ couple, onPlay }) {
         </div>
         <div className="menu-grid">
           <button className="menu-card" onClick={() => onPlay('monthsary')}>
-            <span>📅</span>
-            <h3>Our Days</h3>
-            <p>Monthsaries, anniversary, and a live count of us.</p>
+            <span>💗</span>
+            <h3>Six Months</h3>
+            <p>Open six little notes and count our days together.</p>
           </button>
           <button className="menu-card" onClick={() => onPlay('garden')}>
             <span>🌻</span>

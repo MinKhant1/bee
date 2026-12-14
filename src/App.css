@@ -930,6 +930,66 @@ h1,
   }
 }
 
+.six-notes {
+  max-width: 520px;
+  margin: 22px auto;
+  padding: 18px 10px;
+  text-align: center;
+  background: linear-gradient(135deg, #fff1ed, #fff8e3);
+  border: 1px dashed #de9c92;
+  border-radius: 20px;
+}
+
+.six-notes h2 {
+  margin: 0;
+  font: 560 1.25rem Fraunces, serif;
+}
+
+.note-hearts {
+  display: flex;
+  justify-content: center;
+  gap: clamp(2px, 1vw, 10px);
+  margin: 14px auto 8px;
+}
+
+.note-hearts button {
+  position: relative;
+  isolation: isolate;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.note-hearts button::before {
+  content: '♥';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--blush);
+  font: clamp(32px, 10vw, 44px)/1 Arial, sans-serif;
+}
+
+.note-hearts button[aria-pressed=true] { color: white; }
+.note-hearts button[aria-pressed=true]::before { color: #b63d59; }
+.note-hearts button:hover { transform: translateY(-2px); }
+
+.six-notes p {
+  margin: 0 auto 8px;
+  max-width: 35ch;
+  font: 700 1.55rem/1.15 Caveat, cursive;
+}
+
+.six-notes span {
+  color: #994057;
+  font-weight: 800;
+}
+
 .celebrate-panel {
   width: min(760px, 100%);
 }

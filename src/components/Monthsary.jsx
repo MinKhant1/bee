@@ -2,6 +2,34 @@ import { useEffect, useState } from 'react'
 import { PhotoFrame } from './PhotoFrame'
 import { formatClock, getLoveTime, monthsaryTimeline, ordinal } from '../dates'
 
+const notes = [
+  'Bee Bee, I used to think of the 15th as the middle of the month. Now it’s my favorite day.',
+  'When something funny happens, I’m already thinking about how I’ll tell you.',
+  'I wish I could bottle the sound of your laugh for the days I miss you.',
+  'I love looking at this photo and knowing I get to call those two people “us.”',
+  'I want the ordinary days with you, too. Especially the ones where we take forever to decide what to eat.',
+  'Happy sixth monthsary, Bee Bee. Half a year in, and I still get butterflies. I love you. ♡',
+]
+
+function SixMonths({ couple }) {
+  const [selected, setSelected] = useState(0)
+  return (
+    <section className="six-notes" aria-label="Six months of us">
+      <h2>Six little notes for {couple.herName}</h2>
+      <div className="note-hearts">
+        {notes.map((note, index) => (
+          <button key={note} type="button" aria-label={`Open note ${index + 1}`}
+            aria-pressed={selected === index} onClick={() => setSelected(index)}>
+            {index + 1}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">{notes[selected]}</p>
+      <span>With love, {couple.youName}</span>
+    </section>
+  )
+}
+
 function Stat({ value, label }) {
   return (
     <div className="count-stat">
@@ -49,7 +77,9 @@ export function Monthsary({ couple, onBack }) {
           <PhotoFrame src={couple.togetherPhoto} alt="us" size={168} className="together" />
         </div>
 
-        {(time.isMonthsary || time.isAnniversary) && (
+        <SixMonths couple={couple} />
+
+        {(time.isMonthsary || time.isAnniversary) && time.completedMonths !== 6 && (
           <p className="celebrate-banner">
             {time.isAnniversary
               ? `A whole year of choosing each other, Bee Bee.`
