@@ -29,7 +29,7 @@ export function TitleScreen({ couple, onPlay }) {
           <button className="menu-card" onClick={() => onPlay('monthsary')}>
             <span>💗</span>
             <h3>Six Months</h3>
-            <p>Open six little notes and count our days together.</p>
+            <p>Our photos, videos and six little love notes.</p>
           </button>
           <button className="menu-card" onClick={() => onPlay('garden')}>
             <span>🌻</span>

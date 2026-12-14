@@ -1,31 +1,57 @@
 import { useEffect, useState } from 'react'
-import { PhotoFrame } from './PhotoFrame'
+import mirror from '../assets/17A73C63-41C3-4C44-B531-BEA1A5DAE0BC.jpg'
+import selfie from '../assets/58B6074D-1286-4CF7-9883-9935B9899D1C.jpg'
+import lights from '../assets/76F2140E-ADCD-4155-96A3-CAA65CBE28E6.jpg'
+import firstClip from '../assets/02bb1ad94c3739067282999f4e077d92.MP4?url'
+import secondClip from '../assets/b9e90a8a2dee439ac1ed8dfd9d17c64d.MP4?url'
 import { formatClock, getLoveTime, monthsaryTimeline, ordinal } from '../dates'
 
 const notes = [
-  'Bee Bee, I used to think of the 15th as the middle of the month. Now it’s my favorite day.',
-  'When something funny happens, I’m already thinking about how I’ll tell you.',
-  'I wish I could bottle the sound of your laugh for the days I miss you.',
-  'I love looking at this photo and knowing I get to call those two people “us.”',
-  'I want the ordinary days with you, too. Especially the ones where we take forever to decide what to eat.',
+  'Bee Bee, even a little round mirror in a parking lot looks romantic when I see us in it.',
+  'I’m so glad we caught this on video. Now I can go back to this moment whenever I miss you.',
+  'Look at us under those red lights. My favorite place in the whole room was right beside you.',
+  'I love how close our faces are here. Somehow I still want to scoot a little closer.',
+  'One more replay, please. Six months with you have gone by way too fast.',
   'Happy sixth monthsary, Bee Bee. Half a year in, and I still get butterflies. I love you. ♡',
 ]
 
 function SixMonths({ couple }) {
   const [selected, setSelected] = useState(0)
+  const memory = [
+    { src: mirror, alt: 'Our reflection in a round parking mirror' },
+    { src: firstClip, video: true },
+    { src: lights, alt: 'Us together under red stage lights' },
+    { src: selfie, alt: 'Our cheek-to-cheek selfie' },
+    { src: secondClip, video: true },
+    { src: couple.togetherPhoto, alt: 'Khant Khant and Bee Bee' },
+  ][selected]
   return (
     <section className="six-notes" aria-label="Six months of us">
-      <h2>Six little notes for {couple.herName}</h2>
+      <h2>Six memories for {couple.herName}</h2>
       <div className="note-hearts">
         {notes.map((note, index) => (
-          <button key={note} type="button" aria-label={`Open note ${index + 1}`}
+          <button key={note} type="button" aria-label={`Open memory ${index + 1}`}
             aria-pressed={selected === index} onClick={() => setSelected(index)}>
             {index + 1}
           </button>
         ))}
       </div>
+      <div className="memory-print" key={memory.src}>
+        {memory.video ? (
+          <video src={memory.src} controls playsInline preload="metadata"
+            aria-label={`Memory ${selected + 1} of 6`} />
+        ) : (
+          <img src={memory.src} alt={memory.alt} />
+        )}
+      </div>
       <p aria-live="polite">{notes[selected]}</p>
       <span>With love, {couple.youName}</span>
+      <div className="memory-actions">
+        {selected > 0 && <button type="button" className="btn" onClick={() => setSelected(selected - 1)}>← Previous</button>}
+        <button type="button" className="btn" onClick={() => setSelected((selected + 1) % notes.length)}>
+          {selected === notes.length - 1 ? 'Start again ♡' : 'Next →'}
+        </button>
+      </div>
     </section>
   )
 }
@@ -72,10 +98,6 @@ export function Monthsary({ couple, onBack }) {
           We started dating on June 15, 2026. Every 15th is ours — monthsaries now, anniversaries
           forever.
         </p>
-
-        <div className="celebrate-hero">
-          <PhotoFrame src={couple.togetherPhoto} alt="us" size={168} className="together" />
-        </div>
 
         <SixMonths couple={couple} />
 
